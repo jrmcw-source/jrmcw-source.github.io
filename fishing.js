@@ -304,7 +304,7 @@
     strong.textContent = code;
     elm.appendChild(strong);
     // The guestbook link carries the code, so the Code field fills itself in.
-    if (link && code) link.href = "guestbook.html?code=" + encodeURIComponent(code);
+    if (link && code) link.href = "music.html?code=" + encodeURIComponent(code);
   }
   var prizeImg = document.getElementById("fish-prizebadge");
   var prizeWin = document.getElementById("fish-prizewin");

@@ -153,7 +153,7 @@
       var how = el("p", "fish-prizehow");
       how.appendChild(document.createTextNode("Take this code to the "));
       var ga = document.createElement("a");
-      ga.href = "guestbook.html?code=" + encodeURIComponent(claim.code);
+      ga.href = "music.html?code=" + encodeURIComponent(claim.code);
       ga.textContent = "Guestbook";
       how.appendChild(ga);
       how.appendChild(document.createTextNode(" and put it in the Code field when you post — the badge rides along with your post."));

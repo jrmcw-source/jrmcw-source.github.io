@@ -15,7 +15,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0d3c5c">
 <title>Music — Lafayette High School Symphonic Band · jaiou.com</title>
-<meta name="description" content="Three discs of the Lafayette High School Symphonic Band, including the December 1988 Midwest Clinic performance in Chicago. Jason McWhirter, trumpet.">
+<meta name="description" content="Three discs of the Lafayette High School Symphonic Band, including the December 1988 Midwest Clinic performance in Chicago. Jason McWhirter, trumpet. The guestbook — the porch — sits at the foot of the page.">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -28,7 +28,7 @@
 <canvas id="binary" aria-hidden="true"></canvas>
 <div class="band"><h1>Jason McWhirter</h1><p class="role">Data Analyst — Lafayette, Louisiana</p></div>
 <div class="hsearch"><form action="https://mcwoogle.com/" method="get" target="_blank" rel="noopener" role="search"><input type="text" name="q" placeholder="Search" aria-label="Search"><button type="submit">Search</button></form></div>
-<nav class="menu"><div class="in"><a href="index.html">Home</a><a href="links.html">Links</a><a href="bookshelf.html">Bookshelf</a><a href="pics.html">Pics</a><a href="music.html" class="here">Music</a><a href="guestbook.html">Guestbook</a><a href="junk.html">Junk Drawer</a><a href="games.html">Games</a></div></nav>
+<nav class="menu"><div class="in"><a href="index.html">Home</a><a href="links.html">Links</a><a href="bookshelf.html">Bookshelf</a><a href="pics.html">Pics</a><a href="music.html" class="here">Music</a><a href="junk.html">Junk Drawer</a><a href="games.html">Game Room</a></div></nav>
 </header>
 <main>
 <p class="big">I played trumpet in the Lafayette High School Symphonic Band. What I have of the band on record is three discs — two concerts from my school years, and the night we played the Midwest Clinic in Chicago. All of it streams below.</p>
@@ -99,6 +99,46 @@
 </div>
 
 <p>How these recordings reached this page: the original discs are mine, somewhere — an attic here or there, and I have not touched one in years. These copies came from Robert Br*wn, who played trumpet beside me in that band, worked the equipment crew, and shared the captain's job with me. I asked him for them a few years back, and he gave them freely. Later I lost track of them and asked him again, but by then he had lost track of his own. I found them once more in a Dropbox I had not opened since my field days, while I was building FleetSheet. So the thanks go to Robert — he held onto them when I didn't, and he shared them when I asked. Composers are credited on every piece. If I have a title wrong, the mistake is mine, not the band's.</p>
+
+<h2 id="guestbook">The Guestbook</h2>
+<p class="big">This is the porch. If we played in the band together, if you found the music some night, if you have a question about the work — or a title I got wrong — say it here. And if none of that is you, pull up a chair anyway: anybody is welcome, and anything is fair talk. I read what comes in, and I answer here, in public.</p>
+
+<div class="card">
+<p class="tag">House rules, such as they are</p>
+<p>I believe in the First Amendment, so I am not running this like a hall monitor — anything goes. Say hello, ask a question, tell me off. One honest limit: it's my page, and when I want to and have the time, I'll keep an eye on things and do whatever I care to do with what's here. — Jason</p>
+</div>
+
+<div class="card">
+<p class="tag">The Guestbook</p>
+<div id="gb">
+<p class="gb-week">This week on the porch: <span id="gb-week-q"></span></p>
+<form id="gb-form" class="gb-form">
+<p id="gb-replying" class="gb-replying" hidden></p>
+<div class="gb-row">
+<p><label>Your name<br><input type="text" name="name" maxlength="40" required></label></p>
+<p><label>Email<br><input type="email" name="email" maxlength="120"></label></p>
+<p><label>Code<br><input type="text" name="code" maxlength="20"></label></p>
+</div>
+<p><label>Say it<br><textarea name="message" rows="2" maxlength="1000" required></textarea></label></p>
+<p><label>Photo<br><input type="file" id="gb-photo" accept="image/*"></label></p>
+<p id="gb-photoprev" hidden><img id="gb-thumb" class="gb-thumb" alt="The photo you picked"></p>
+<p class="gb-trap" aria-hidden="true"><label>Website<br><input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
+<p><button type="submit" class="gb-submit">Post it</button></p>
+</form>
+<p id="gb-note" class="gb-note" role="status"></p>
+<div class="gb-layout">
+<div id="gb-posts" class="gb-posts"><p class="gb-empty">Loading the board…</p></div>
+<aside class="gb-side"><p class="gb-sidetag">Opening posts</p><div id="gb-index"></div></aside>
+</div>
+<p class="gb-ownerline"><button type="button" id="gb-owner" class="gb-minibtn">Owner</button> <span id="gb-ownertools"></span></p>
+</div>
+<script src="guestbook.js?v=20261207-1" defer></script>
+</div>
+
+<div class="card">
+<p class="tag">Badge board</p>
+<div id="gb-badges"><p class="gb-empty">Loading the badge board…</p></div>
+</div>
 </main>
 <footer><p>jason@jaiou.com · Lafayette, Louisiana · <a href="index.html">jaiou.com</a></p><p style="font-size:.8em;opacity:.7">This site uses Google Analytics and Microsoft Clarity to count visits and see how the pages are used.</p><p class="topwrap"><a class="totop" href="#top">↑ Top</a></p></footer>
 <script src="binary.js"></script>
@@ -168,7 +208,7 @@
       var how = document.createElement("p");
       how.appendChild(document.createTextNode("Take the code to the "));
       var a = document.createElement("a");
-      a.href = "guestbook.html?code=" + encodeURIComponent(code);
+      a.href = "music.html?code=" + encodeURIComponent(code);
       a.textContent = "guestbook";
       how.appendChild(a);
       how.appendChild(document.createTextNode(" and put it in the Code field when you post — the badge stamps your post."));

@@ -154,7 +154,7 @@
           prize.hidden = false;
           codeEl.textContent = d.code ? "Your claim code: " + d.code : "The badge is yours — the claim code didn't come through just now. The find is written down all the same.";
           // The guestbook link carries the code, so the Code field fills itself in.
-          if (d.code && gbLink) gbLink.href = "guestbook.html?code=" + encodeURIComponent(d.code);
+          if (d.code && gbLink) gbLink.href = "music.html?code=" + encodeURIComponent(d.code);
           if (window.JaiouShare) {
             window.JaiouShare.attach(prize, {
               text: "🔎 I found one on the Domain Hunt at jAIou. The name stays secret.\njaiou.com/hunt.html",

@@ -240,7 +240,7 @@
         if (data.code) {
           codeEl.textContent = "Your claim code: " + data.code;
           // The guestbook link carries the code, so the Code field fills itself in.
-          if (gbLink) gbLink.href = "guestbook.html?code=" + encodeURIComponent(data.code);
+          if (gbLink) gbLink.href = "music.html?code=" + encodeURIComponent(data.code);
         } else {
           codeEl.textContent = data.error || "No code just now — the lead may have changed. The board above is the word.";
         }

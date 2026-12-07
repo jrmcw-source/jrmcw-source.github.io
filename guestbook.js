@@ -1,4 +1,4 @@
-// guestbook.js — the board front end for jaiou.com/guestbook.html.
+// guestbook.js — the board front end for jaiou.com/music.html (the guestbook section).
 // Talks to the jaiou-guestbook Worker. All poster text is rendered with
 // textContent — nothing a guest types is ever run as markup.
 (function () {
@@ -453,7 +453,7 @@
   }
 
   // A claim code can arrive in the link (the McWoogle prize panel sends
-  // winners here as guestbook.html?code=JAI-XXXX-XXXX): fill the Code
+  // winners here as music.html?code=JAI-XXXX-XXXX): fill the Code
   // field for them, so all they have to do is write their post.
   try {
     var arrivedCode = new URLSearchParams(window.location.search).get("code");
