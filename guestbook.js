@@ -120,7 +120,13 @@
       ph.src = API + "/image/" + post.id;
       ph.alt = "A photo hung with this post";
       ph.loading = "lazy";
-      wrap.appendChild(ph);
+      ph.title = "Click to see it full size";
+      var big = document.createElement("a");
+      big.href = API + "/image/" + post.id;
+      big.target = "_blank";
+      big.rel = "noopener";
+      big.appendChild(ph);
+      wrap.appendChild(big);
     }
 
     var tools = document.createElement("p");
