@@ -106,7 +106,7 @@ footer { max-width:880px; margin:0 auto; padding:0 16px 30px; color:var(--mut); 
 .card:has(> #gb) { padding: 16px 18px; }
 /* Threaded replies + opening-posts rail (2026-11-11). */
 .gb-replying { font-weight: 600; margin: .2rem 0 .45rem; }
-.gb-layout { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
+.gb-layout, .music-layout { display: grid; grid-template-columns: 1fr; gap: 1.2rem; align-items: start; }
 .gb-side { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; position: static; order: -1; }
 .gb-sidetag { font-weight: 600; margin: 0 0 4px; }
 .gb-idxitem { display: block; width: 100%; text-align: left; font: inherit; background: none; border: none; border-top: 1px solid var(--line); padding: 9px 2px; cursor: pointer; color: var(--ink); }
@@ -117,7 +117,7 @@ footer { max-width:880px; margin:0 auto; padding:0 16px 30px; color:var(--mut); 
 .gb-post { scroll-margin-top: 14px; }
 .gb-flash { background: #fdf6d8; transition: background 1.4s ease; }
 @media (min-width: 761px) {
-  .gb-layout { grid-template-columns: minmax(0, 1fr) 250px; }
+  .gb-layout, .music-layout { grid-template-columns: minmax(0, 1fr) 250px; }
   .gb-side { position: sticky; top: 12px; order: 0; }
   .gb-kids { margin-left: 14px; padding-left: 12px; }
 }
@@ -259,6 +259,5 @@ footer { max-width:880px; margin:0 auto; padding:0 16px 30px; color:var(--mut); 
 
 /* Music page arrangement (2026-12-07): the porch post tree squeezed up top,
    and the listening badge panel kept small, in line with the page. */
-.gb-top { position: static; max-height: 260px; overflow: auto; margin: 0 0 1.2rem; }
 #music-claim .badge-img { width: 76px; height: 76px; }
 #music-claim .catch-panel p { margin: 4px 0; }
