@@ -256,3 +256,9 @@ footer { max-width:880px; margin:0 auto; padding:0 16px 30px; color:var(--mut); 
   .tt-stand-row { flex-wrap: nowrap; }
   .tt-stand-label { flex: 0 0 34%; }
 }
+
+/* Music page arrangement (2026-12-07): the porch post tree squeezed up top,
+   and the listening badge panel kept small, in line with the page. */
+.gb-top { position: static; max-height: 260px; overflow: auto; margin: 0 0 1.2rem; }
+#music-claim .badge-img { width: 76px; height: 76px; }
+#music-claim .catch-panel p { margin: 4px 0; }
