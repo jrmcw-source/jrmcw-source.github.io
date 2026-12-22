@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5B77SQ24"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css?v=20261112-5">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0d3c5c">
+<link rel="canonical" href="https://jaiou.com/porch.html">
+<title>The Back Porch — Jason McWhirter · jaiou.com</title>
+<meta name="description" content="The Back Porch at jaiou.com — ask Jason anything. A semantic search over his published papers answers with the passages that fit.">
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zpdg3yhh0n");
+</script>
+</head><body id="top">
+<header class="site">
+<canvas id="binary" aria-hidden="true"></canvas>
+<div class="band"><h1>Jason McWhirter</h1><p class="role">Data Analyst — Lafayette, Louisiana</p></div>
+<div class="hsearch"><form action="https://mcwoogle.com/" method="get" target="_blank" rel="noopener" role="search"><input type="text" name="q" placeholder="Search" aria-label="Search"><button type="submit">Search</button></form></div>
+<nav class="menu"><div class="in"><a href="index.html">Foyer</a><a href="pics.html">Salon</a><a href="music.html">Parlor</a><a href="bookshelf.html">Study</a><a href="games.html">Den</a><a href="links.html">Vestibule</a><a href="junk.html">Junk Drawer</a><a href="porch.html" class="here">Back Porch</a></div></nav>
+</header>
+<main>
+<h2>The Back Porch</h2>
+<p>Coffee's on. This is where questions get answered — the Study next door stays quiet, the way a library should.</p>
+<div class="card">
+<p class="tag">Ask Jason anything</p>
+<h2 style="margin-top:0">Ask Jason anything</h2>
+<p>Ask a question in plain words. He'll tell you more than you wanted to know — the search reads his published papers by meaning, not just keywords, and brings back the passages that answer it, with a link to each paper. No talking in the library; out here, talk all you want.</p>
+<form id="askform" role="search"><input type="text" id="askq" placeholder="What happens to a Trump Account at 18?" aria-label="Ask the writings" style="width:100%;font-size:1.1em;padding:.5em;box-sizing:border-box"><p class="links"><button type="submit" style="font-size:1.1em;padding:.4em 1.2em">Search</button></p></form>
+<div id="askresults" aria-live="polite"></div>
+</div>
+<script>
+document.getElementById('askform').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var box = document.getElementById('askresults');
+  var q = document.getElementById('askq').value.trim();
+  if (!q) return;
+  box.innerHTML = '<p>Searching the shelf…</p>';
+  try {
+    var r = await fetch('https://jaiou-search.jrmcw.workers.dev/', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({q: q})
+    });
+    var data = await r.json();
+    if (data.error) { box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>'; return; }
+    if (!data.results || !data.results.length) { box.innerHTML = '<p>Nothing on the shelf answers that yet.</p>'; return; }
+    box.innerHTML = data.results.map(function (x) {
+      var t = x.text.length > 420 ? x.text.slice(0, 420) + '…' : x.text;
+      var esc = function (s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      return '<p><strong>' + esc(x.title) + '</strong><br>' + esc(t) +
+        '<br><a href="' + x.url + '" target="_blank" rel="noopener">Read the paper</a></p>';
+    }).join('');
+  } catch (err) {
+    box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>';
+  }
+});
+</script>
+</main>
+<footer><p>jason@jaiou.com · Lafayette, Louisiana · <a href="index.html">jaiou.com</a></p><p style="font-size:.8em;opacity:.7">This site uses Google Analytics and Microsoft Clarity to count visits and see how the pages are used.</p><p class="topwrap"><a class="totop" href="#top">↑ Top</a></p></footer>
+<script src="binary.js"></script>
+</body>
+</html>

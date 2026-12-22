@@ -29,44 +29,11 @@
 <canvas id="binary" aria-hidden="true"></canvas>
 <div class="band"><h1>Jason McWhirter</h1><p class="role">Data Analyst — Lafayette, Louisiana</p></div>
 <div class="hsearch"><form action="https://mcwoogle.com/" method="get" target="_blank" rel="noopener" role="search"><input type="text" name="q" placeholder="Search" aria-label="Search"><button type="submit">Search</button></form></div>
-<nav class="menu"><div class="in"><a href="index.html">Foyer</a><a href="pics.html">Salon</a><a href="music.html">Parlor</a><a href="bookshelf.html" class="here">Study</a><a href="games.html">Den</a><a href="links.html">Vestibule</a><a href="junk.html">Junk Drawer</a></div></nav>
+<nav class="menu"><div class="in"><a href="index.html">Foyer</a><a href="pics.html">Salon</a><a href="music.html">Parlor</a><a href="bookshelf.html" class="here">Study</a><a href="games.html">Den</a><a href="links.html">Vestibule</a><a href="junk.html">Junk Drawer</a><a href="porch.html">Back Porch</a></div></nav>
 </header>
 <main>
 <h2>The Study</h2>
 <p>Everything I have written and published, in one place. The papers are free — take them, pass them on. The novel is five dollars. All of it comes off the same low shelf, from Low Shelf Press.</p>
-<div class="card">
-<p class="tag">Search the shelf</p>
-<h2 style="margin-top:0">Ask the writings</h2>
-<p>Ask a question in plain words. The search reads the papers on this shelf by meaning, not just keywords, and brings back the passages that answer it, with a link to each paper.</p>
-<form id="askform" role="search"><input type="text" id="askq" placeholder="What happens to a Trump Account at 18?" aria-label="Ask the writings" style="width:100%;font-size:1.1em;padding:.5em;box-sizing:border-box"><p class="links"><button type="submit" style="font-size:1.1em;padding:.4em 1.2em">Search</button></p></form>
-<div id="askresults" aria-live="polite"></div>
-</div>
-<script>
-document.getElementById('askform').addEventListener('submit', async function (e) {
-  e.preventDefault();
-  var box = document.getElementById('askresults');
-  var q = document.getElementById('askq').value.trim();
-  if (!q) return;
-  box.innerHTML = '<p>Searching the shelf…</p>';
-  try {
-    var r = await fetch('https://jaiou-search.jrmcw.workers.dev/', {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({q: q})
-    });
-    var data = await r.json();
-    if (data.error) { box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>'; return; }
-    if (!data.results || !data.results.length) { box.innerHTML = '<p>Nothing on the shelf answers that yet.</p>'; return; }
-    box.innerHTML = data.results.map(function (x) {
-      var t = x.text.length > 420 ? x.text.slice(0, 420) + '…' : x.text;
-      var esc = function (s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
-      return '<p><strong>' + esc(x.title) + '</strong><br>' + esc(t) +
-        '<br><a href="' + x.url + '" target="_blank" rel="noopener">Read the paper</a></p>';
-    }).join('');
-  } catch (err) {
-    box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>';
-  }
-});
-</script>
 <div class="card">
 <p class="tag">Testimony — start here</p>
 <h2 style="margin-top:0">My Testimony</h2>
