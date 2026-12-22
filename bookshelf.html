@@ -35,6 +35,38 @@
 <h2>The Study</h2>
 <p>Everything I have written and published, in one place. The papers are free — take them, pass them on. The novel is five dollars. All of it comes off the same low shelf, from Low Shelf Press.</p>
 <div class="card">
+<p class="tag">Search the shelf</p>
+<h2 style="margin-top:0">Ask the writings</h2>
+<p>Ask a question in plain words. The search reads the papers on this shelf by meaning, not just keywords, and brings back the passages that answer it, with a link to each paper.</p>
+<form id="askform" role="search"><input type="text" id="askq" placeholder="What happens to a Trump Account at 18?" aria-label="Ask the writings" style="width:100%;font-size:1.1em;padding:.5em;box-sizing:border-box"><p class="links"><button type="submit" style="font-size:1.1em;padding:.4em 1.2em">Search</button></p></form>
+<div id="askresults" aria-live="polite"></div>
+</div>
+<script>
+document.getElementById('askform').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var box = document.getElementById('askresults');
+  var q = document.getElementById('askq').value.trim();
+  if (!q) return;
+  box.innerHTML = '<p>Searching the shelf…</p>';
+  try {
+    var r = await fetch('https://jaiou-search.jrmcw.workers.dev/', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({q: q})
+    });
+    var data = await r.json();
+    if (!data.results || !data.results.length) { box.innerHTML = '<p>Nothing on the shelf answers that yet.</p>'; return; }
+    box.innerHTML = data.results.map(function (x) {
+      var t = x.text.length > 420 ? x.text.slice(0, 420) + '…' : x.text;
+      var esc = function (s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      return '<p><strong>' + esc(x.title) + '</strong><br>' + esc(t) +
+        '<br><a href="' + x.url + '" target="_blank" rel="noopener">Read the paper</a></p>';
+    }).join('');
+  } catch (err) {
+    box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>';
+  }
+});
+</script>
+<div class="card">
 <p class="tag">Testimony — start here</p>
 <h2 style="margin-top:0">My Testimony</h2>
 <p>My own account of how I got here — what I believe, how I came to believe it as a young teenager by my own reasoning, and the road that tested it since. Of everything on this shelf, this is the piece I most want read.</p>
