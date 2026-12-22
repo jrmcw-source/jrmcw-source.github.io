@@ -54,6 +54,7 @@ document.getElementById('askform').addEventListener('submit', async function (e)
       body: JSON.stringify({q: q})
     });
     var data = await r.json();
+    if (data.error) { box.innerHTML = '<p>The search is not answering right now. The papers below still are.</p>'; return; }
     if (!data.results || !data.results.length) { box.innerHTML = '<p>Nothing on the shelf answers that yet.</p>'; return; }
     box.innerHTML = data.results.map(function (x) {
       var t = x.text.length > 420 ? x.text.slice(0, 420) + '…' : x.text;
